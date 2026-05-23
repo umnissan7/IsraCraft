@@ -1,6 +1,43 @@
 # IsraCraft - Minecraft Java Server
 
-A free Minecraft Java Edition server featuring a detailed Israel-shaped map with quests.
+A free Minecraft Java Edition server featuring a detailed Israel-shaped map with historically-themed quests. Hosted 24/7 on Oracle Cloud (free forever).
+
+## 🟢 Server is LIVE
+
+| | |
+|---|---|
+| **Connect in Minecraft** | `82.70.217.224` |
+| **Live web map** | http://82.70.217.224:8123 |
+| **Version** | Paper MC 1.21.4 |
+| **Hosted** | Oracle Cloud — Jerusalem region |
+
+---
+
+## 📚 Documentation
+
+| Guide | Description |
+|-------|-------------|
+| [docs/GUIDE.md](docs/GUIDE.md) | **Start here** — full overview and quick reference |
+| [docs/server-management.md](docs/server-management.md) | Start/stop/restart, logs, backups, updates |
+| [docs/admin-commands.md](docs/admin-commands.md) | All admin commands, in-game and remote |
+| [docs/plugins-guide.md](docs/plugins-guide.md) | Every plugin explained with setup tips |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Fix common problems |
+| [docs/free-hosting-guide.md](docs/free-hosting-guide.md) | Oracle Cloud setup reference |
+| [docs/map-creation-guide.md](docs/map-creation-guide.md) | Build the Israel terrain in WorldPainter |
+
+---
+
+## 🔧 Scripts
+
+| Script | Usage |
+|--------|-------|
+| `scripts/op-player.py` | `python scripts/op-player.py Username` — make a player admin |
+| `scripts/fix-restart.py` | Fix session.lock errors and restart server |
+| `scripts/diagnose.py` | Check server status |
+| `scripts/create-oracle-vm.py` | (One-time) Create Oracle Cloud VM |
+| `deploy.sh` | Full server deployment on a fresh Linux VM |
+
+---
 
 ## Architecture
 
