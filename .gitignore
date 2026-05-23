@@ -1,0 +1,11 @@
+node_modules/
+*.log
+server/world/
+server/israel/
+server/logs/
+server/cache/
+server/paper.jar
+server/plugins/*.jar
+server/libraries/
+backups/*.zip
+*.tmp

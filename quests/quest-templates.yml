@@ -1,0 +1,557 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║           IsraCraft Quest System (BetonQuest)               ║
+# ║     Historically & Thematically Accurate Quests             ║
+# ║     Place in: server/plugins/BetonQuest/quests/             ║
+# ╚══════════════════════════════════════════════════════════════╝
+
+# ══════════════════════════════════════════════════════════════
+# PROLOGUE: Arrival at Ben Gurion
+# ══════════════════════════════════════════════════════════════
+
+quests:
+  arrival:
+    npcs: ["guide_yael"]
+    events:
+      start: "journal add arrival_start, give map{display:§6Ancient Map of the Land} 1"
+      complete: "point quest_points 10, give compass 1"
+    objectives:
+      talk_guide: "npctalk guide_yael Shalom! Welcome to the land!"
+      explore_airport: "location 100;65;100;israel;30 Explore the arrival hall"
+      choose_path: "npctalk guide_yael I'm ready to explore"
+    journal:
+      arrival_start: "§6§lWelcome to IsraCraft§r\n§7An ancient land awaits. Speak to Yael to begin your journey."
+
+# ══════════════════════════════════════════════════════════════
+#  JUDEAN DESERT - Dead Sea Scrolls Theme
+#  History: Qumran caves, Essenes, Dead Sea Scrolls (1947)
+# ══════════════════════════════════════════════════════════════
+
+  judean_desert_scrolls:
+    npcs: ["archaeologist_rivka"]
+    events:
+      start: "journal add scrolls_start, effect player night_vision 300"
+      find_cave: "journal add scrolls_cave"
+      complete: "point quest_points 30, give enchanted_book{display:§6§lDead Sea Scroll Fragment} 1"
+    objectives:
+      talk_archaeologist: "npctalk archaeologist_rivka The Essenes hid scrolls in these caves 2000 years ago..."
+      reach_qumran: "location 820;40;-90;israel;20 Travel to Qumran ruins"
+      enter_cave_1: "location 830;50;-85;israel;8 Enter Cave 1 (the first discovery)"
+      find_jar: "interact clay_pot Break open the ancient clay jar"
+      collect_scroll: "pickup written_book 1 Collect the scroll fragment"
+      decode_scroll: "craft cartography_table 1 Use the cartography table to decode"
+      return_scroll: "npctalk archaeologist_rivka I found a scroll!"
+    journal:
+      scrolls_start: "§6The Lost Scrolls§r\n§7In 1947, a Bedouin shepherd found ancient scrolls in caves near the Dead Sea. Archaeologist Rivka believes more remain hidden. Search the Qumran caves."
+      scrolls_cave: "§eYou found a hidden cave!§r\n§7Clay jars line the walls... one still sealed."
+
+  judean_desert_monastery:
+    npcs: ["monk_gregorius"]
+    events:
+      start: "journal add monastery_start"
+      complete: "point quest_points 20, give golden_apple 3"
+    objectives:
+      find_marsaba: "location 780;60;-120;israel;15 Find Mar Saba Monastery"
+      climb_cliff: "location 780;85;-120;israel;5 Climb to the monastery door"
+      deliver_supplies: "npctalk monk_gregorius Here are supplies from Jerusalem"
+      meditate: "location 782;87;-118;israel;3;time:0-2000 Meditate at sunrise"
+    journal:
+      monastery_start: "§6The Cliff Monastery§r\n§7Mar Saba has clung to these cliffs since 483 AD. The monks need supplies."
+
+  dead_sea_salt:
+    npcs: ["geologist_sarah"]
+    events:
+      start: "journal add salt_start, effect player slow_falling 120"
+      complete: "point quest_points 15, give diamond 2"
+    objectives:
+      reach_dead_sea: "location 800;28;-100;israel;25 Descend to the Dead Sea (lowest point on Earth)"
+      collect_salt: "block white_concrete 8 Mine salt crystal formations"
+      float: "location 810;29;-95;israel;10 Float in the water (slow falling!)"
+      find_sinkhole: "location 790;20;-110;israel;8 Discover a sinkhole"
+    journal:
+      salt_start: "§6Dead Sea Secrets§r\n§7At 430m below sea level, the Dead Sea is vanishing. Explore before it's gone."
+
+# ══════════════════════════════════════════════════════════════
+#  NEGEV DESERT - Water & Pioneers Theme
+#  History: National Water Carrier, Nabateans, Ben Gurion's vision
+# ══════════════════════════════════════════════════════════════
+
+  negev_water_quest:
+    npcs: ["engineer_amos"]
+    events:
+      start: "journal add water_start, effect player hunger 200"
+      find_pipe: "journal add water_pipe, clear player hunger"
+      complete: "point quest_points 35, give enchanted_golden_apple 1"
+    objectives:
+      talk_engineer: "npctalk engineer_amos The Negev is dying of thirst. We must bring water from the north!"
+      collect_pipes: "block iron_block 12 Gather iron pipes from the abandoned depot"
+      find_source: "location 380;64;-300;israel;15 Find the water source in the north"
+      place_pipe_1: "location 360;63;-350;israel;10 Lay pipe section 1"
+      place_pipe_2: "location 340;62;-400;israel;10 Lay pipe section 2"
+      place_pipe_3: "location 320;61;-450;israel;10 Lay pipe section 3"
+      activate_flow: "interact lever Activate the water flow"
+      return_engineer: "npctalk engineer_amos The water flows! The desert blooms!"
+    journal:
+      water_start: "§6§lBring Water to the Negev§r\n§7David Ben-Gurion dreamed of making the desert bloom. Engineer Amos needs you to build a water pipeline from the north."
+      water_pipe: "§aWater flows through the pipes!§r\n§7The desert will bloom again."
+
+  negev_nabatean_ruins:
+    npcs: ["bedouin_khalil"]
+    events:
+      start: "journal add nabatean_start"
+      complete: "point quest_points 25, give spyglass 1"
+    objectives:
+      find_avdat: "location 300;72;-550;israel;20 Find the Nabatean city of Avdat"
+      explore_cistern: "location 305;60;-545;israel;8 Explore the ancient water cistern"
+      solve_puzzle: "interact stone_button Solve the Nabatean water puzzle"
+      find_inscription: "location 310;68;-540;israel;5 Find the Nabatean inscription"
+      learn_secret: "npctalk bedouin_khalil The Nabateans mastered water in the desert 2000 years ago"
+    journal:
+      nabatean_start: "§6Secrets of the Nabateans§r\n§7The Nabateans built cities in the desert using ingenious water systems. Avdat holds their secrets."
+
+  negev_ben_gurion:
+    npcs: ["kibbutznik_dalia"]
+    events:
+      start: "journal add bengurion_start"
+      complete: "point quest_points 20, give wheat_seeds 32, give melon_seeds 16"
+    objectives:
+      reach_sde_boker: "location 280;68;-600;israel;20 Reach Kibbutz Sde Boker"
+      plant_crops: "block farmland 6 Plant crops in the desert soil"
+      water_crops: "interact cauldron Water the crops"
+      harvest: "pickup wheat 10 Harvest the desert crops"
+      visit_tomb: "location 275;70;-610;israel;5 Visit Ben-Gurion's tomb overlooking Zin Valley"
+    journal:
+      bengurion_start: "§6The Pioneer's Dream§r\n§7Ben-Gurion retired here to prove the Negev could bloom. Help the kibbutz farm."
+
+# ══════════════════════════════════════════════════════════════
+#  TEL AVIV - Trade & Modern City Theme  
+#  History: First Hebrew city, Bauhaus, port trade, Jaffa
+# ══════════════════════════════════════════════════════════════
+
+  telaviv_to_jerusalem_trade:
+    npcs: ["merchant_yossi"]
+    events:
+      start: "journal add trade_start, give chest{display:§6Trade Goods} 1"
+      bandit_attack: "spawn zombie 3, journal add trade_ambush"
+      complete: "point quest_points 35, give emerald 16"
+    objectives:
+      talk_merchant: "npctalk merchant_yossi I need these goods delivered to Jerusalem. The road is dangerous..."
+      collect_goods: "pickup emerald 5 Collect trade goods from the Jaffa port"
+      load_donkey: "interact donkey Load the donkey with merchandise"
+      pass_ramle: "location 200;65;-50;israel;20 Pass through Ramle"
+      survive_ambush: "mobkill zombie 3 Fight off highway bandits near Latrun!"
+      climb_mountains: "location 350;80;-150;israel;20 Climb through the Judean mountains"
+      deliver_jerusalem: "npctalk jerusalem_merchant Delivery from Tel Aviv!"
+    journal:
+      trade_start: "§6§lThe Jaffa-Jerusalem Trade Route§r\n§7For centuries, goods moved from the port of Jaffa up to Jerusalem. Merchant Yossi needs a brave courier."
+      trade_ambush: "§c§lAmbush!§r\n§7Bandits attack on the mountain road! Defend the merchandise!"
+
+  telaviv_bauhaus:
+    npcs: ["architect_hannah"]
+    events:
+      start: "journal add bauhaus_start"
+      complete: "point quest_points 20, give white_concrete 64"
+    objectives:
+      tour_white_city: "location -100;64;10;israel;30 Explore the White City"
+      photograph_buildings: "interact spyglass Photograph 3 Bauhaus buildings"
+      find_rothschild: "location -90;64;15;israel;10 Find Rothschild Boulevard"
+      restore_building: "block white_concrete 16 Help restore a crumbling Bauhaus building"
+      talk_architect: "npctalk architect_hannah The White City has over 4000 Bauhaus buildings!"
+    journal:
+      bauhaus_start: "§6The White City§r\n§7Tel Aviv's Bauhaus architecture is a UNESCO World Heritage site. Help preserve it."
+
+  jaffa_ancient_port:
+    npcs: ["sailor_jonah"]
+    events:
+      start: "journal add jaffa_start"
+      complete: "point quest_points 20, give heart_of_the_sea 1"
+    objectives:
+      reach_jaffa: "location -120;64;-20;israel;15 Reach ancient Jaffa port"
+      explore_alleys: "location -115;64;-15;israel;8 Explore the narrow alleys"
+      find_jonahs_whale: "location -130;50;-25;israel;10 Dive near Andromeda rock"
+      collect_oranges: "pickup orange_dye 8 Collect Jaffa oranges from the groves"
+      deliver_oranges: "npctalk sailor_jonah Load the oranges onto the ship"
+    journal:
+      jaffa_start: "§6Ancient Jaffa§r\n§7One of the oldest ports in the world. Legend says Jonah set sail from here."
+
+# ══════════════════════════════════════════════════════════════
+#  JERUSALEM - Holy City Theme
+#  History: Temple, Western Wall, Old City quarters
+# ══════════════════════════════════════════════════════════════
+
+  jerusalem_old_city:
+    npcs: ["elder_david"]
+    events:
+      start: "journal add oldcity_start"
+      complete: "point quest_points 30, give totem_of_undying 1"
+    objectives:
+      enter_jaffa_gate: "location 500;72;-200;israel;5 Enter through the Jaffa Gate"
+      jewish_quarter: "location 520;70;-210;israel;10 Visit the Jewish Quarter"
+      christian_quarter: "location 510;70;-190;israel;10 Visit the Christian Quarter"
+      muslim_quarter: "location 505;70;-195;israel;10 Visit the Muslim Quarter"
+      armenian_quarter: "location 515;70;-205;israel;10 Visit the Armenian Quarter"
+      western_wall: "location 525;68;-200;israel;5 Pray at the Western Wall"
+      place_note: "interact stone_button Place a note in the Wall"
+    journal:
+      oldcity_start: "§6The Four Quarters§r\n§7Jerusalem's Old City is divided into four quarters, each with thousands of years of history."
+
+  jerusalem_tunnel:
+    npcs: ["archaeologist_eli"]
+    events:
+      start: "journal add tunnel_start, give torch 16"
+      complete: "point quest_points 25, give golden_pickaxe{display:§6Archaeologist's Pick} 1"
+    objectives:
+      enter_tunnel: "location 522;55;-200;israel;5 Enter the Western Wall Tunnels"
+      follow_wall: "location 522;50;-195;israel;3 Follow the ancient wall underground"
+      find_megastone: "location 523;48;-192;israel;3 Find the massive 500-ton stone"
+      discover_aqueduct: "location 520;45;-188;israel;5 Discover the Hasmonean aqueduct"
+      exit_tunnel: "location 515;60;-185;israel;5 Exit near the Via Dolorosa"
+    journal:
+      tunnel_start: "§6Beneath the City§r\n§7Deep under Jerusalem lie tunnels from King Herod's time. Only the brave descend."
+
+  jerusalem_market:
+    npcs: ["spice_merchant_omar"]
+    events:
+      start: "journal add market_start"
+      complete: "point quest_points 15, give suspicious_stew 5"
+    objectives:
+      enter_shuk: "location 508;70;-198;israel;8 Enter the Old City market (shuk)"
+      buy_spices: "interact barrel Collect spices from the merchant"
+      haggle: "npctalk spice_merchant_omar That's too expensive! 3 emeralds only!"
+      find_hummus: "location 512;70;-200;israel;5 Find the best hummus shop"
+      deliver_order: "npctalk restaurant_owner Here's your spice delivery"
+    journal:
+      market_start: "§6The Ancient Market§r\n§7The shuk has operated for over 1000 years. Navigate its maze and trade."
+
+# ══════════════════════════════════════════════════════════════
+#  MAKHTESH RAMON - Bandits & Geology Theme
+#  History: Ancient trade routes, Nabatean spice road, geological wonder
+# ══════════════════════════════════════════════════════════════
+
+  ramon_bandits:
+    npcs: ["ranger_avi"]
+    events:
+      start: "journal add ramon_start"
+      ambush: "spawn pillager 5, journal add ramon_fight"
+      complete: "point quest_points 35, give netherite_sword{display:§6Desert Blade} 1, give shield 1"
+    objectives:
+      talk_ranger: "npctalk ranger_avi Bandits have been raiding caravans in the crater. Stop them!"
+      descend_crater: "location 250;45;-650;israel;30 Descend into Makhtesh Ramon"
+      find_tracks: "location 260;40;-660;israel;10 Find the bandit tracks"
+      reach_camp: "location 270;42;-670;israel;15 Find the bandit camp"
+      fight_bandits: "mobkill pillager 5 Defeat the bandits!"
+      free_prisoners: "interact iron_door Free the captured merchants"
+      recover_goods: "pickup emerald 8 Recover stolen trade goods"
+      return_ranger: "npctalk ranger_avi The bandits are dealt with!"
+    journal:
+      ramon_start: "§6§lBandits of the Crater§r\n§7Makhtesh Ramon's vast crater has always attracted outlaws. Ranger Avi needs a fighter."
+      ramon_fight: "§c§lBattle!§r\n§7The bandits attack! Draw your sword!"
+
+  ramon_geology:
+    npcs: ["geologist_miriam"]
+    events:
+      start: "journal add geology_start"
+      complete: "point quest_points 20, give amethyst_shard 16"
+    objectives:
+      enter_crater: "location 250;45;-650;israel;25 Enter the world's largest erosion crater"
+      collect_rocks: "pickup amethyst_shard 5 Collect rare mineral samples"
+      find_fossils: "block bone_block 3 Find ancient marine fossils"
+      reach_carpentry: "location 240;50;-640;israel;10 Visit 'The Carpentry' rock formations"
+      sandstone_walls: "location 265;55;-665;israel;10 Study the colorful sandstone layers"
+    journal:
+      geology_start: "§6Heart of the Crater§r\n§7Ramon Crater exposes 200 million years of geological history."
+
+  ramon_spice_route:
+    npcs: ["trader_nabatean"]
+    events:
+      start: "journal add spice_start, give chest{display:§6Spice Cargo} 1"
+      complete: "point quest_points 25, give gold_ingot 8"
+    objectives:
+      load_camels: "interact camel Load the spice cargo onto camels"
+      cross_crater: "location 270;42;-680;israel;15 Cross the crater floor"
+      avoid_scorpions: "mobkill spider 3 Avoid desert scorpions (spiders)"
+      reach_caravanserai: "location 290;50;-700;israel;10 Reach the ancient caravanserai (inn)"
+      rest_night: "location 290;50;-700;israel;5;time:13000-23000 Rest through the night"
+      deliver_spices: "location 300;60;-720;israel;15 Deliver spices to the next waypoint"
+    journal:
+      spice_start: "§6The Incense Route§r\n§7The Nabateans traded spices from Arabia to the Mediterranean. Follow their ancient path."
+
+# ══════════════════════════════════════════════════════════════
+#  GALILEE - Caves & Ancient Life Theme
+#  History: Rosh HaNikra grottoes, Bar Kokhba caves, Beit She'arim
+# ══════════════════════════════════════════════════════════════
+
+  galilee_caves:
+    npcs: ["spelunker_noam"]
+    events:
+      start: "journal add caves_start, give torch 32, give iron_pickaxe 1"
+      discover: "journal add caves_discover"
+      complete: "point quest_points 35, give diamond 5"
+    objectives:
+      talk_spelunker: "npctalk spelunker_noam Ancient rebels hid in caves throughout the Galilee..."
+      find_cave_entrance: "location 420;55;450;israel;10 Find the hidden cave entrance"
+      explore_chamber_1: "location 420;40;455;israel;8 Explore the first chamber"
+      find_paintings: "location 425;38;460;israel;5 Discover ancient wall paintings"
+      crawl_passage: "location 428;35;465;israel;3 Crawl through the narrow passage"
+      underground_lake: "location 430;30;470;israel;8 Find the underground lake"
+      find_artifacts: "pickup gold_nugget 5 Collect ancient artifacts"
+      find_rebel_hideout: "location 435;32;475;israel;5 Discover the Bar Kokhba rebel hideout"
+      exit_cave: "location 440;60;480;israel;10 Find the exit"
+    journal:
+      caves_start: "§6§lCaves of the Galilee§r\n§7Jewish rebels used these caves as hideouts during the revolt against Rome. What secrets remain?"
+      caves_discover: "§eYou found the rebel hideout!§r\n§7Weapons and coins from 132 CE..."
+
+  galilee_rosh_hanikra:
+    npcs: ["cable_operator_dana"]
+    events:
+      start: "journal add grottoes_start"
+      complete: "point quest_points 20, give prismarine_shard 8"
+    objectives:
+      ride_cable_car: "location 380;80;520;israel;5 Ride the cable car down the cliff"
+      enter_grotto: "location 380;10;525;israel;10 Enter the sea grottoes"
+      swim_tunnel: "location 385;5;530;israel;8 Swim through the tunnel"
+      find_blue_room: "location 388;8;535;israel;5 Find the Blue Room"
+      collect_shells: "pickup nautilus_shell 3 Collect shells from the grotto"
+    journal:
+      grottoes_start: "§6Grottoes of Rosh HaNikra§r\n§7The sea carved these white chalk caves over millennia."
+
+  galilee_fishing_village:
+    npcs: ["fisherman_shimon"]
+    events:
+      start: "journal add fishing_start"
+      complete: "point quest_points 15, give experience_bottle 10"
+    objectives:
+      reach_kinneret: "location 450;64;420;israel;30 Reach the Sea of Galilee"
+      get_boat: "interact boat Get a fishing boat"
+      sail_to_center: "location 460;63;430;israel;15 Sail to the fishing grounds"
+      catch_peter_fish: "fish cod 5 Catch 5 St. Peter's fish (tilapia)"
+      return_catch: "npctalk fisherman_shimon Great catch!"
+      ancient_boat: "location 440;62;415;israel;8 Visit the ancient boat museum"
+    journal:
+      fishing_start: "§6Fisherman's Life§r\n§7The Sea of Galilee has fed fishermen for thousands of years."
+
+  galilee_beit_shearim:
+    npcs: ["guide_yonatan"]
+    events:
+      start: "journal add necropolis_start"
+      complete: "point quest_points 25, give skull_banner_pattern 1"
+    objectives:
+      find_entrance: "location 410;60;440;israel;10 Find Beit She'arim necropolis"
+      enter_catacomb: "location 412;50;442;israel;5 Enter the catacombs"
+      find_sarcophagi: "location 415;45;445;israel;5 Find the ornate sarcophagi"
+      read_inscriptions: "interact sign Read the Greek and Hebrew inscriptions"
+      find_menorah: "location 418;43;448;israel;3 Find the carved menorah"
+      discover_rabbi: "location 420;42;450;israel;3 Find Rabbi Yehuda HaNasi's burial cave"
+    journal:
+      necropolis_start: "§6City of the Dead§r\n§7Beit She'arim was the great necropolis of the Sanhedrin era (2nd-4th century)."
+
+# ══════════════════════════════════════════════════════════════
+#  MASADA - Treasure & Last Stand Theme
+#  History: Herod's fortress, Jewish revolt, Roman siege
+# ══════════════════════════════════════════════════════════════
+
+  masada_treasure:
+    npcs: ["zealot_ghost"]
+    events:
+      start: "journal add masada_start, give iron_sword 1"
+      top: "journal add masada_top"
+      complete: "point quest_points 40, give netherite_ingot 2, give nether_star{display:§6§lHeart of Masada} 1"
+    objectives:
+      reach_base: "location 850;35;-150;israel;20 Reach the base of Masada"
+      climb_snake_path: "location 850;70;-150;israel;8 Climb the Snake Path (east side)"
+      reach_summit: "location 850;95;-150;israel;5 Reach the summit"
+      explore_palace: "location 855;92;-145;israel;8 Explore Herod's Northern Palace"
+      find_bathhouse: "location 852;90;-148;israel;5 Find the Roman bathhouse"
+      find_storerooms: "location 848;93;-152;israel;5 Search the storerooms"
+      find_treasure_room: "location 845;85;-155;israel;3 Find the hidden treasure room under the floor"
+      open_chest: "interact chest Open the ancient chest"
+      collect_treasure: "pickup gold_ingot 10 Collect the zealots' hidden gold"
+      find_lots: "location 853;93;-150;israel;3 Find the ostraca (lots) used in the final night"
+    journal:
+      masada_start: "§6§lTreasure of Masada§r\n§7In 73 CE, 960 Jewish zealots made their last stand here against 15,000 Romans. Legend says they hid their treasure before the end."
+      masada_top: "§aMasada shall not fall again!§r\n§7The fortress stretches before you. Find what the zealots hid."
+
+  masada_siege:
+    npcs: ["roman_ghost"]
+    events:
+      start: "journal add siege_start"
+      battle: "spawn vindicator 8, journal add siege_battle"
+      complete: "point quest_points 30, give crossbow{display:§6Roman Scorpio} 1"
+    objectives:
+      find_roman_camp: "location 870;35;-155;israel;15 Find the Roman siege camp below"
+      study_ramp: "location 860;60;-160;israel;10 Study the Roman siege ramp (west side)"
+      defend_wall: "location 850;95;-153;israel;5 Take position on the wall"
+      fight_romans: "mobkill vindicator 8 Repel the Roman attack!"
+      man_catapult: "interact dispenser Fire the catapult at attackers"
+      survive_night: "location 850;95;-150;israel;5;time:13000-23000 Survive until dawn"
+    journal:
+      siege_start: "§6The Last Stand§r\n§7Relive the siege of Masada. The Romans are coming."
+      siege_battle: "§c§lThe Romans attack!§r\n§7Hold the walls!"
+
+  masada_sunrise:
+    npcs: ["park_guide_tal"]
+    events:
+      start: "journal add sunrise_start"
+      complete: "point quest_points 15, give spyglass{display:§6Masada Telescope} 1"
+    objectives:
+      start_night_climb: "location 850;35;-150;israel;10;time:20000-23500 Begin climbing at 4 AM"
+      reach_top_dark: "location 850;95;-150;israel;5 Reach the top before sunrise"
+      watch_sunrise: "location 853;95;-148;israel;3;time:0-1500 Watch the sunrise over the Dead Sea"
+      see_dead_sea: "interact spyglass Look out over the Dead Sea"
+    journal:
+      sunrise_start: "§6Masada at Dawn§r\n§7The tradition: climb Masada before sunrise and watch light flood the desert."
+
+# ══════════════════════════════════════════════════════════════
+#  GOLAN HEIGHTS - Military & Nature Theme
+#  History: 1967/1973 wars, Gamla, ancient synagogues
+# ══════════════════════════════════════════════════════════════
+
+  golan_gamla:
+    npcs: ["historian_prof"]
+    events:
+      start: "journal add gamla_start"
+      complete: "point quest_points 25, give elytra{display:§6Wings of Gamla} 1"
+    objectives:
+      hike_gamla: "location 480;80;560;israel;15 Hike to ancient Gamla"
+      find_synagogue: "location 485;75;565;israel;5 Find the oldest synagogue"
+      watch_vultures: "location 488;90;568;israel;10 Watch the griffon vultures"
+      reach_waterfall: "location 490;50;570;israel;8 Reach Gamla waterfall"
+    journal:
+      gamla_start: "§6Gamla - The Masada of the North§r\n§7This city fell to Rome in 67 CE. Eagles now nest on its cliffs."
+
+  golan_bunkers:
+    npcs: ["veteran_moshe"]
+    events:
+      start: "journal add bunker_start"
+      complete: "point quest_points 25, give iron_helmet 1, give iron_chestplate 1"
+    objectives:
+      reach_tel_fahr: "location 500;110;580;israel;15 Reach Tel Fahr"
+      enter_bunker: "location 502;105;582;israel;5 Enter the old bunker"
+      explore_tunnels: "location 505;100;585;israel;8 Explore the tunnel network"
+      find_lookout: "location 508;115;588;israel;5 Find the lookout point"
+      see_syria: "interact spyglass Look out toward Syria"
+    journal:
+      bunker_start: "§6Echoes of Battle§r\n§7These bunkers saw fierce fighting in 1967. Now they are monuments to peace."
+
+  golan_hermon:
+    npcs: ["climber_noa"]
+    events:
+      start: "journal add hermon_start"
+      summit: "journal add hermon_summit, effect player slow_falling 60"
+      complete: "point quest_points 30, give diamond_boots{display:§6Snow Boots} 1"
+    objectives:
+      start_climb: "location 510;80;620;israel;15 Begin the ascent of Mount Hermon"
+      pass_treeline: "location 515;100;630;israel;10 Pass the tree line"
+      find_shrine: "location 518;115;635;israel;8 Find the ancient shrine"
+      summit_hermon: "location 520;140;640;israel;5 Reach the snow-covered summit"
+      collect_snow: "block snow_block 8 Collect snow (rarety in Israel!)"
+      build_snowman: "block snow_block 3 Build a snowman at the top"
+    journal:
+      hermon_start: "§6Mount Hermon - The Eyes of the Nation§r\n§7At 2,236m, Hermon is Israel's highest peak. Sacred since ancient times."
+      hermon_summit: "§aYou've reached the summit!§r\n§7You can see all of Israel from here."
+
+# ══════════════════════════════════════════════════════════════
+#  EILAT & RED SEA - Marine & Desert Theme
+#  History: King Solomon's mines, coral reefs, desert wildlife
+# ══════════════════════════════════════════════════════════════
+
+  eilat_coral_reef:
+    npcs: ["marine_biologist_maya"]
+    events:
+      start: "journal add coral_start, give turtle_helmet 1"
+      complete: "point quest_points 25, give heart_of_the_sea 1, give trident 1"
+    objectives:
+      reach_eilat: "location 200;64;-820;israel;20 Reach Eilat"
+      get_gear: "npctalk marine_biologist_maya Take this diving gear"
+      dive: "location 210;30;-830;israel;15 Dive into the Red Sea"
+      find_coral: "location 215;25;-835;israel;8 Find the coral reef"
+      photograph_fish: "interact spyglass Photograph tropical fish"
+      collect_samples: "pickup tropical_fish 5 Collect fish samples for research"
+      find_dolphin: "location 220;35;-840;israel;10 Find the dolphin pod"
+    journal:
+      coral_start: "§6Red Sea Reef§r\n§7Eilat's coral reef is one of the northernmost in the world. Explore its wonders."
+
+  eilat_solomons_mines:
+    npcs: ["miner_old_man"]
+    events:
+      start: "journal add mines_start, give iron_pickaxe 1"
+      complete: "point quest_points 30, give copper_ingot 32, give gold_ingot 5"
+    objectives:
+      find_timna: "location 220;65;-780;israel;20 Find Timna Valley (Solomon's Pillars)"
+      enter_mine: "location 225;55;-785;israel;8 Enter the ancient copper mine"
+      mine_copper: "block copper_ore 10 Mine ancient copper deposits"
+      find_temple: "location 230;60;-790;israel;10 Find the Egyptian temple of Hathor"
+      discover_snake: "location 228;58;-788;israel;5 Find the copper snake artifact"
+    journal:
+      mines_start: "§6King Solomon's Mines§r\n§7Timna Valley has been mined for copper for 6000 years. What treasures remain in the depths?"
+
+# ══════════════════════════════════════════════════════════════
+#  HAIFA & CARMEL - Port & Mountain Theme
+#  History: Elijah on Carmel, Crusaders, Bahai gardens
+# ══════════════════════════════════════════════════════════════
+
+  haifa_bahai_gardens:
+    npcs: ["gardener_amir"]
+    events:
+      start: "journal add bahai_start"
+      complete: "point quest_points 20, give flower_pot 8, give allium 8"
+    objectives:
+      reach_haifa: "location 350;64;350;israel;25 Reach Haifa"
+      climb_gardens: "location 355;100;355;israel;10 Climb the terraced gardens"
+      plant_flowers: "block allium 5 Plant flowers on the terraces"
+      reach_shrine: "location 358;120;358;israel;5 Reach the golden-domed shrine"
+      view_bay: "location 360;125;360;israel;5 View the Haifa Bay from the top"
+    journal:
+      bahai_start: "§6The Hanging Gardens§r\n§7Haifa's Bahai Gardens cascade down Mount Carmel. 19 terraces of beauty."
+
+  carmel_elijah:
+    npcs: ["hermit_elder"]
+    events:
+      start: "journal add elijah_start"
+      complete: "point quest_points 25, give blaze_rod{display:§6§lStaff of Elijah} 1"
+    objectives:
+      climb_carmel: "location 340;90;340;israel;15 Climb Mount Carmel"
+      find_cave: "location 345;85;345;israel;5 Find Elijah's Cave"
+      gather_wood: "block oak_log 12 Gather wood for the altar"
+      build_altar: "block cobblestone 8 Build the altar"
+      pour_water: "interact cauldron Pour water on the altar (as Elijah did)"
+      light_fire: "interact campfire Call down fire from heaven"
+    journal:
+      elijah_start: "§6Fire on the Mountain§r\n§7On this mountain, the prophet Elijah challenged the priests of Baal. Reenact the scene."
+
+# ══════════════════════════════════════════════════════════════
+#  ACRE (AKKO) - Crusader Theme
+#  History: Knights Templar, underground city, Napoleon's siege
+# ══════════════════════════════════════════════════════════════
+
+  akko_crusader:
+    npcs: ["knight_ghost"]
+    events:
+      start: "journal add akko_start, give iron_sword{display:§6Crusader Sword} 1"
+      complete: "point quest_points 30, give iron_horse_armor 1"
+    objectives:
+      enter_akko: "location 370;64;380;israel;15 Enter the old city of Acre"
+      knights_hall: "location 375;60;385;israel;8 Find the Knights' Hall"
+      underground_tunnel: "location 378;50;388;israel;5 Discover the Templar Tunnel"
+      follow_tunnel: "location 380;48;400;israel;3 Follow the tunnel to the port"
+      find_treasure: "interact chest Find the Templar treasure chest"
+      escape_napoleon: "mobkill pillager 4 Defend against Napoleon's forces!"
+    journal:
+      akko_start: "§6Knights of Acre§r\n§7The Crusaders built a vast underground city here. The Templars' secrets lie below."
+
+# ══════════════════════════════════════════════════════════════
+#  FINAL QUEST: Complete the Journey
+# ══════════════════════════════════════════════════════════════
+
+  final_journey:
+    npcs: ["the_historian"]
+    events:
+      start: "journal add final_start"
+      complete: "point quest_points 200, give nether_star{display:§6§l✡ Star of David ✡} 1, title §6§lIsraCraft Master"
+    conditions:
+      all_regions: "point quest_points 500"
+    objectives:
+      return_home: "location 100;65;100;israel;15 Return to where your journey began"
+      talk_historian: "npctalk the_historian You have walked the entire land..."
+      place_star: "interact beacon Place the Star at the monument"
+    journal:
+      final_start: "§6§l✡ Journey's End ✡§r\n§7You have explored every corner of this ancient land. Return to where you began and claim your title: §6IsraCraft Master§r."

@@ -1,0 +1,290 @@
+# NPC Configuration for IsraCraft
+# Used with Citizens + BetonQuest plugins
+# Run in-game: /citizens import npcs.yml
+
+npcs:
+  # ═══════════ SPAWN - Ben Gurion Airport ═══════════
+  guide_yael:
+    name: "§6Tour Guide Yael"
+    skin: "MHF_Villager"
+    location: "israel:100:65:100"
+    look_close: true
+    greeting: "!שלום! Welcome to the Land of Israel"
+    quests: ["arrival"]
+
+  # ═══════════ JUDEAN DESERT ═══════════
+  archaeologist_rivka:
+    name: "§6Dr. Rivka - Archaeologist"
+    skin: "MHF_Villager"
+    location: "israel:820:40:-90"
+    look_close: true
+    greeting: "The Essenes hid scrolls in these caves 2000 years ago..."
+    quests: ["judean_desert_scrolls"]
+
+  monk_gregorius:
+    name: "§7Brother Gregorius"
+    skin: "MHF_Villager"
+    location: "israel:780:85:-120"
+    look_close: true
+    greeting: "Peace be upon you, traveler."
+    quests: ["judean_desert_monastery"]
+
+  geologist_sarah:
+    name: "§6Dr. Sarah - Geologist"
+    skin: "MHF_Alex"
+    location: "israel:800:28:-100"
+    look_close: true
+    greeting: "430 meters below sea level! The lowest point on Earth."
+    quests: ["dead_sea_salt"]
+
+  # ═══════════ NEGEV DESERT ═══════════
+  engineer_amos:
+    name: "§6Engineer Amos"
+    skin: "MHF_Villager"
+    location: "israel:300:65:-450"
+    look_close: true
+    greeting: "The Negev is dying of thirst. We must bring water!"
+    quests: ["negev_water_quest"]
+
+  bedouin_khalil:
+    name: "§6Bedouin Guide Khalil"
+    skin: "MHF_Villager"
+    location: "israel:300:72:-550"
+    look_close: true
+    greeting: "The Nabateans knew these deserts better than anyone."
+    quests: ["negev_nabatean_ruins"]
+
+  kibbutznik_dalia:
+    name: "§6Kibbutznik Dalia"
+    skin: "MHF_Alex"
+    location: "israel:280:68:-600"
+    look_close: true
+    greeting: "Ben-Gurion believed we could make the desert bloom!"
+    quests: ["negev_ben_gurion"]
+
+  # ═══════════ TEL AVIV & JAFFA ═══════════
+  merchant_yossi:
+    name: "§6Merchant Yossi"
+    skin: "MHF_Villager"
+    location: "israel:-100:64:0"
+    look_close: true
+    greeting: "I need goods delivered to Jerusalem. Dangerous road..."
+    quests: ["telaviv_to_jerusalem_trade"]
+
+  architect_hannah:
+    name: "§6Architect Hannah"
+    skin: "MHF_Alex"
+    location: "israel:-90:64:15"
+    look_close: true
+    greeting: "The White City has over 4000 Bauhaus buildings!"
+    quests: ["telaviv_bauhaus"]
+
+  sailor_jonah:
+    name: "§6Old Sailor Jonah"
+    skin: "MHF_Villager"
+    location: "israel:-120:64:-20"
+    look_close: true
+    greeting: "Jaffa port... oldest in the world, they say."
+    quests: ["jaffa_ancient_port"]
+
+  jerusalem_merchant:
+    name: "§7Jerusalem Merchant"
+    skin: "MHF_Villager"
+    location: "israel:500:70:-200"
+    look_close: true
+    greeting: "You made it! The roads are dangerous these days."
+    quests: []
+
+  # ═══════════ JERUSALEM ═══════════
+  elder_david:
+    name: "§6Elder David"
+    skin: "MHF_Villager"
+    location: "israel:500:72:-200"
+    look_close: true
+    greeting: "Welcome to the eternal city. 3000 years of history."
+    quests: ["jerusalem_old_city"]
+
+  archaeologist_eli:
+    name: "§6Archaeologist Eli"
+    skin: "MHF_Villager"
+    location: "israel:522:60:-200"
+    look_close: true
+    greeting: "Want to see what's BENEATH the city? Follow me."
+    quests: ["jerusalem_tunnel"]
+
+  spice_merchant_omar:
+    name: "§6Spice Merchant Omar"
+    skin: "MHF_Villager"
+    location: "israel:508:70:-198"
+    look_close: true
+    greeting: "Best spices in the shuk! Come, come!"
+    quests: ["jerusalem_market"]
+
+  restaurant_owner:
+    name: "§7Abu Hassan"
+    skin: "MHF_Villager"
+    location: "israel:512:70:-200"
+    look_close: true
+    greeting: "Where are my spices?! The hummus won't season itself!"
+    quests: []
+
+  # ═══════════ MAKHTESH RAMON ═══════════
+  ranger_avi:
+    name: "§6Ranger Avi"
+    skin: "MHF_Villager"
+    location: "israel:250:55:-640"
+    look_close: true
+    greeting: "Bandits in the crater again. I need a fighter."
+    quests: ["ramon_bandits"]
+
+  geologist_miriam:
+    name: "§6Dr. Miriam - Geologist"
+    skin: "MHF_Alex"
+    location: "israel:255:50:-645"
+    look_close: true
+    greeting: "200 million years of history in one crater!"
+    quests: ["ramon_geology"]
+
+  trader_nabatean:
+    name: "§6Nabatean Trader"
+    skin: "MHF_Villager"
+    location: "israel:260:48:-655"
+    look_close: true
+    greeting: "The incense route runs through this crater. Join my caravan?"
+    quests: ["ramon_spice_route"]
+
+  # ═══════════ GALILEE ═══════════
+  spelunker_noam:
+    name: "§6Spelunker Noam"
+    skin: "MHF_Villager"
+    location: "israel:420:60:450"
+    look_close: true
+    greeting: "Jewish rebels hid in these caves for years. Want to explore?"
+    quests: ["galilee_caves"]
+
+  cable_operator_dana:
+    name: "§6Cable Car Operator Dana"
+    skin: "MHF_Alex"
+    location: "israel:380:85:520"
+    look_close: true
+    greeting: "Rosh HaNikra grottoes! The sea carved them over millennia."
+    quests: ["galilee_rosh_hanikra"]
+
+  fisherman_shimon:
+    name: "§6Fisherman Shimon"
+    skin: "MHF_Villager"
+    location: "israel:450:64:420"
+    look_close: true
+    greeting: "The fish aren't biting today... maybe you'll have better luck?"
+    quests: ["galilee_fishing_village"]
+
+  guide_yonatan:
+    name: "§6Guide Yonatan"
+    skin: "MHF_Villager"
+    location: "israel:410:60:440"
+    look_close: true
+    greeting: "Beit She'arim... the city of the dead. Don't be scared."
+    quests: ["galilee_beit_shearim"]
+
+  # ═══════════ MASADA ═══════════
+  zealot_ghost:
+    name: "§5Ghost of the Zealot"
+    skin: "MHF_Skeleton"
+    location: "israel:850:95:-150"
+    look_close: true
+    greeting: "§5We hid our treasure... find it before the Romans..."
+    quests: ["masada_treasure"]
+
+  roman_ghost:
+    name: "§cGhost of the Centurion"
+    skin: "MHF_Skeleton"
+    location: "israel:870:35:-155"
+    look_close: true
+    greeting: "§cWe built a ramp for 3 months... and when we entered, they were gone."
+    quests: ["masada_siege"]
+
+  park_guide_tal:
+    name: "§6Park Guide Tal"
+    skin: "MHF_Alex"
+    location: "israel:850:35:-148"
+    look_close: true
+    greeting: "Want the real Masada experience? Climb it before sunrise."
+    quests: ["masada_sunrise"]
+
+  # ═══════════ GOLAN HEIGHTS ═══════════
+  historian_prof:
+    name: "§6Prof. Ben-Ami"
+    skin: "MHF_Villager"
+    location: "israel:480:80:560"
+    look_close: true
+    greeting: "Gamla fell like Masada... but the vultures made it home."
+    quests: ["golan_gamla"]
+
+  veteran_moshe:
+    name: "§6Veteran Moshe"
+    skin: "MHF_Villager"
+    location: "israel:500:110:580"
+    look_close: true
+    greeting: "I was here in '67. These bunkers tell the story."
+    quests: ["golan_bunkers"]
+
+  climber_noa:
+    name: "§6Mountain Guide Noa"
+    skin: "MHF_Alex"
+    location: "israel:510:80:620"
+    look_close: true
+    greeting: "Hermon summit! Highest point in Israel. Ready to climb?"
+    quests: ["golan_hermon"]
+
+  # ═══════════ EILAT & RED SEA ═══════════
+  marine_biologist_maya:
+    name: "§6Marine Biologist Maya"
+    skin: "MHF_Alex"
+    location: "israel:200:64:-820"
+    look_close: true
+    greeting: "Eilat's reef is one of the few that's actually growing! Come dive."
+    quests: ["eilat_coral_reef"]
+
+  miner_old_man:
+    name: "§6Old Miner Avraham"
+    skin: "MHF_Villager"
+    location: "israel:220:65:-780"
+    look_close: true
+    greeting: "They've mined copper here for 6000 years... I found something deeper."
+    quests: ["eilat_solomons_mines"]
+
+  # ═══════════ HAIFA & CARMEL ═══════════
+  gardener_amir:
+    name: "§6Gardener Amir"
+    skin: "MHF_Villager"
+    location: "israel:350:64:350"
+    look_close: true
+    greeting: "The Bahai Gardens... 19 terraces of perfection."
+    quests: ["haifa_bahai_gardens"]
+
+  hermit_elder:
+    name: "§6The Hermit"
+    skin: "MHF_Villager"
+    location: "israel:340:90:340"
+    look_close: true
+    greeting: "On this mountain, fire came from heaven..."
+    quests: ["carmel_elijah"]
+
+  # ═══════════ ACRE (AKKO) ═══════════
+  knight_ghost:
+    name: "§5Ghost of the Templar"
+    skin: "MHF_Skeleton"
+    location: "israel:370:64:380"
+    look_close: true
+    greeting: "§5The tunnel leads to our treasure... if you dare."
+    quests: ["akko_crusader"]
+
+  # ═══════════ FINAL QUEST ═══════════
+  the_historian:
+    name: "§6§lThe Historian"
+    skin: "MHF_Villager"
+    location: "israel:100:65:105"
+    look_close: true
+    greeting: "You have walked the entire land. Come... one final task."
+    quests: ["final_journey"]
+    conditions: ["all_regions_complete"]

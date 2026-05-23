@@ -1,0 +1,106 @@
+# IsraCraft - In-Game Setup Commands
+# Run these commands after first server start (as OP)
+# Copy/paste into server console or run as player with OP
+
+# ═══════════ GIVE YOURSELF OP ═══════════
+# In server console (not in-game):
+# op YourUsername
+
+# ═══════════ SET WORLD BORDER (Israel shape) ═══════════
+/worldborder center 400 -100
+/worldborder set 3000
+
+# ═══════════ SET SPAWN POINT (Ben Gurion Airport area) ═══════════
+/setworldspawn 100 65 100
+
+# ═══════════ CREATE NPCS (Citizens plugin) ═══════════
+# Tour Guide Yael - Spawn
+/npc create Tour Guide Yael
+/npc skin --url https://minesk.in/random
+/npc lookclose
+
+# Archaeologist Rivka - Judean Desert
+/npc create Dr. Rivka
+/npc tp 820 40 -90
+/npc lookclose
+
+# Engineer Amos - Negev
+/npc create Engineer Amos  
+/npc tp 300 65 -450
+/npc lookclose
+
+# Merchant Yossi - Tel Aviv
+/npc create Merchant Yossi
+/npc tp -100 64 0
+/npc lookclose
+
+# Elder David - Jerusalem
+/npc create Elder David
+/npc tp 500 72 -200
+/npc lookclose
+
+# Ranger Avi - Ramon
+/npc create Ranger Avi
+/npc tp 250 55 -640
+/npc lookclose
+
+# Spelunker Noam - Galilee
+/npc create Spelunker Noam
+/npc tp 420 60 450
+/npc lookclose
+
+# Zealot Ghost - Masada
+/npc create Ghost of the Zealot
+/npc tp 850 95 -150
+/npc lookclose
+
+# Guide Noa - Golan
+/npc create Mountain Guide Noa
+/npc tp 510 80 620
+/npc lookclose
+
+# Marine Biologist Maya - Eilat
+/npc create Marine Biologist Maya
+/npc tp 200 64 -820
+/npc lookclose
+
+# The Historian - Final Quest
+/npc create The Historian
+/npc tp 100 65 105
+/npc lookclose
+
+# ═══════════ SET GAMERULES ═══════════
+/gamerule keepInventory true
+/gamerule announceAdvancements true
+/gamerule doDaylightCycle true
+/gamerule doWeatherCycle true
+/gamerule showDeathMessages true
+/gamerule naturalRegeneration true
+/gamerule doMobSpawning true
+
+# ═══════════ WorldGuard REGIONS (protect key areas) ═══════════
+# Jerusalem Old City
+//pos1 480,60,-220
+//pos2 540,100,-180
+/rg define jerusalem_oldcity
+/rg flag jerusalem_oldcity pvp deny
+/rg flag jerusalem_oldcity mob-spawning deny
+
+# Masada
+//pos1 830,30,-170
+//pos2 870,100,-130
+/rg define masada
+/rg flag masada pvp deny
+
+# Spawn Protection
+//pos1 80,50,80
+//pos2 120,80,120
+/rg define spawn
+/rg flag spawn pvp deny
+/rg flag spawn mob-spawning deny
+/rg flag spawn block-break deny
+
+# ═══════════ DYNMAP CONFIG ═══════════
+# After first boot, edit plugins/dynmap/configuration.txt:
+# Set webserver-port to 8123
+# Access map at http://localhost:8123

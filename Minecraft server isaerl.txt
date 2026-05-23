@@ -1,0 +1,3 @@
+IsraCraft - Minecraft Java Server (Israel Map + Quests)
+See README.md for full documentation.
+Server is ready: run server\start.bat
