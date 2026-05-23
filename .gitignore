@@ -2,10 +2,14 @@ node_modules/
 *.log
 server/world/
 server/israel/
+server/israel_nether/
+server/israel_the_end/
 server/logs/
 server/cache/
 server/paper.jar
 server/plugins/*.jar
+server/plugins/.paper-remapped/
 server/libraries/
 backups/*.zip
 *.tmp
+playit.exe

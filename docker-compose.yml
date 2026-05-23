@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  minecraft:
+    build: .
+    container_name: isracraft
+    ports:
+      - "25565:25565"
+      - "8123:8123"
+    volumes:
+      - minecraft-data:/opt/minecraft/israel
+      - minecraft-nether:/opt/minecraft/israel_nether
+      - minecraft-end:/opt/minecraft/israel_the_end
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Jerusalem
+
+volumes:
+  minecraft-data:
+  minecraft-nether:
+  minecraft-end:
